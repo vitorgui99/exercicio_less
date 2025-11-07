@@ -1,0 +1,140 @@
+@import "variaveis.less";
+@import "mapas.less";
+
+@breakpointTablet: ~"screen and (min-width: 768px) and (max-width: 1023px)";
+@breakpointMobile: ~"screen and (max-width: 767px)";
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: @fonte;
+}
+
+body {
+    background-color: @backGround;
+}
+
+li {
+    list-style: none;
+}
+
+.container {
+    max-width: #fontes[maxWidth];
+    width: 100%;
+    margin: 0 auto;
+}
+
+header {
+    background-color: @menuCabecalho;
+    position: sticky;
+    top: 0;
+    left: 0;
+
+    .container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 16px 0;
+    }
+
+    .menu {
+        display: flex;
+
+        li {
+            font-weight: bold;
+            margin-left: 24px;
+
+            a {
+                color: @textoLight;
+                text-decoration: none;
+            }
+        }
+    }
+}
+
+section {
+    padding: 56px 0;
+}
+
+.products {
+    margin-top: 40px;
+    display: grid;
+    grid-template-columns: repeat(3, 32.66%);
+    column-gap: 1%;
+    row-gap: 4%;
+    width: 100%;
+
+    .product-item {
+        img {
+            width: 100%;
+            border-radius: 16px;
+        }
+
+        .product-button {
+            display: block;
+            background-color: @botaoColor;
+            color: @textoLight;
+            text-align: center;
+            padding: 8px 0;
+            border-radius: 8px;
+            margin-top: 8px;
+            text-decoration: none;
+
+            &:hover {
+                background-color: @menuCabecalho;
+                transform: scale(1.1);
+            }
+        }
+    }
+}
+
+@media @breakpointTablet {
+    .container {
+        max-width: 80%;
+    }
+
+    .products {
+        grid-template-columns: repeat(2, 48.5%);
+        column-gap: 3%;
+    }
+}
+
+@media @breakpointMobile {
+    .container {
+    max-width: 90%;
+    width: 100%;
+    margin: 0 auto;
+}
+
+    .products {
+        display: block;
+        
+        .product-item {
+            margin-bottom: 32px;
+        }
+    }
+}
+
+.social-links {
+    display: flex;
+    justify-content: center; 
+    align-items: center;     
+    gap: 16px;               
+    padding: 0;
+    margin: 0;
+
+    li {
+        list-style: none;
+
+        a img {
+            width: 24px; 
+            height: 24px;
+            transition: transform 0.3s ease;
+
+            &:hover {
+                transform: scale(1.5);
+            }
+        }
+    }
+}
